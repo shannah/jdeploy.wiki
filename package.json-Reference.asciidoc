@@ -1,0 +1,39 @@
+jDeploy uses the package.json file to store all of its configuration details for a project.  When you run `jdeploy init` it will create a default package.json file in the current working directory with default settings.
+
+NOTE: For full documentation on the package.json file and its standard properties, see the https://docs.npmjs.com/files/package.json[npm package.json documentation].
+
+Most of the jDeploy-related settings are located inside the "jDeploy" object.  E.g.
+
+[source,json]
+----
+{
+    ...
+    "jDeploy" : {
+        "jar" : "dist/my-app.jar"
+        ...
+    }
+}
+----
+
+However, there are a few properties at the "root" level that will affect how jDeploy deploys your application.
+
+== Root-Level Properties
+
+[cols="4*", options="header"] 
+|===
+|Property
+|Description
+|Required
+|Default
+
+|name
+|The name used to install your app from NPM.  This must be unique in the NPM registry.  E.g. If your "name" is 
+|foo
+|bar
+
+|Cell in column 1, row 2
+|Cell in column 2, row 2
+|foo
+|bar
+|===
+        
