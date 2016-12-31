@@ -28,12 +28,31 @@ However, there are a few properties at the "root" level that will affect how jDe
 
 |name
 |The name used to install your app from NPM.  This must be unique in the NPM registry.  E.g. If your "name" is 
-|foo
-|bar
+|Yes
+|
 
-|Cell in column 1, row 2
-|Cell in column 2, row 2
-|foo
-|bar
+|bin
+|An map containing the binaries for your application.  This must contain at least one entry whose key is the name of your app as it will be called on the command-line, and value is "jdeploy-bundle/jdeploy.js"
+|Yes
+|
 |===
-        
+     
+== jDeploy Object Properties
+
+[cols="4*", options="header"] 
+|===
+|Property
+|Description
+|Required
+|Default
+
+|jar
+|Relative path to the executable jar file that contains your app. **You should supply either "war" or "jar", but not both.**
+|No
+|
+
+|war
+|Relative path to a war file, or web-app directory that contains your web app.  **You should supply either "war" or "jar", but not both.**
+|
+|
+|===   
