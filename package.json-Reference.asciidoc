@@ -38,6 +38,11 @@ The following standard properties are important to jDeploy.
 |An map containing the binaries for your application.  This must contain at least one entry whose key is the name of your app as it will be called on the command-line, and value is "jdeploy-bundle/jdeploy.js"
 |Yes
 |
+
+|dependencies
+|Must include a dependency on the "shelljs" library.  `"dependencies": {"shelljs": "^0.7.5"}`
+|Yes
+|
 |===
      
 For other root-level properties see https://docs.npmjs.com/files/package.json[npm package.json documentation]
@@ -141,3 +146,7 @@ The "jDeploy/files" array includes zero or more copy rules.  Each copy rule is a
 |No
 |None
 |===
+
+== Examples
+
+Minimal package.json that will bundle
