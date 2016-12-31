@@ -119,4 +119,25 @@ The following properties may be placed in the "jDeploy" object of the package.js
 
 The "jDeploy/files" array includes zero or more copy rules.  Each copy rule is an object that may contain the following properties:
 
-...  
+[cols="4*", options="header"] 
+|===
+|Property
+|Description
+|Required
+|Default
+
+|dir
+|The relative path to the directory from which files are to be copied.
+|Yes
+|
+
+|includes
+|Specifies files to be included in the copy. Either an array of glob patterns, or a comma-delimited string of glob patterns.  The glob pattern uses http://docs.oracle.com/javase/7/docs/api/java/nio/file/FileSystem.html#getPathMatcher(java.lang.String)[PathMatcher] globs.  E.g. "**/*.dll".
+|No
+| All files in dir
+
+|excludes
+|Specifies files to be excluded from the copy. Either an array of glob patterns, or a comma-delimited string of glob patterns.  The glob pattern uses http://docs.oracle.com/javase/7/docs/api/java/nio/file/FileSystem.html#getPathMatcher(java.lang.String)[PathMatcher] globs.
+|No
+|None
+|===
