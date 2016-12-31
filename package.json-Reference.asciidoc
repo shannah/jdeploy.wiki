@@ -17,7 +17,8 @@ Most of the jDeploy-related settings are located inside the "jDeploy" object.  E
 
 However, there are a few properties at the "root" level that will affect how jDeploy deploys your application.
 
-== Pertinent Root-Level Properties
+[[main-root-properties]]
+== Main Root-Level Properties
 
 The following standard properties are important to jDeploy.
 
@@ -39,7 +40,10 @@ The following standard properties are important to jDeploy.
 |
 |===
      
-== Pertinent jDeploy Object Properties
+For other root-level properties see https://docs.npmjs.com/files/package.json[npm package.json documentation]
+
+[[basic-jdeploy-properties]]
+== Basic jDeploy Object Properties
 
 The following properties should be placed inside the "jDeploy" object of the package.json, and are almost always used.
 
@@ -61,7 +65,10 @@ The following properties should be placed inside the "jDeploy" object of the pac
 |
 |===
 
-== Other jDeploy Object Properties
+[[advanced-jdeploy-properties]]
+== Advanced jDeploy Object Properties
+
+The following properties may be placed in the "jDeploy" object of the package.json file.
 
 [cols="4*", options="header"] 
 |===
@@ -71,7 +78,7 @@ The following properties should be placed inside the "jDeploy" object of the pac
 |Default
 
 |files
-|List of copy rules for copying files into the the deployed application bundle.  By default, for executable jar deployments, it will copy the jar file and all files listed in the jar's class path (from its manifest file); and for war deployments, it will just copy what is inside the war file.  If you need additional files to be deployed (e.g. native libs or resources), then you should specify them in this list.
+|List of copy rules for copying files into the the deployed application bundle.  By default, for executable jar deployments, it will copy the jar file and all files listed in the jar's class path (from its manifest file); and for war deployments, it will just copy what is inside the war file.  If you need additional files to be deployed (e.g. native libs or resources), then you should specify them in this list.  See <<copy-rules>>.
 |No
 |
 
@@ -105,4 +112,11 @@ The following properties should be placed inside the "jDeploy" object of the pac
 |No
 |
 
-|===   
+|=== 
+
+[[copy-rules]]
+== Copy Rules
+
+The "jDeploy/files" array includes zero or more copy rules.  Each copy rule is an object that may contain the following properties:
+
+...  
