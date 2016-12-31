@@ -147,6 +147,10 @@ The "jDeploy/files" array includes zero or more copy rules.  Each copy rule is a
 |None
 |===
 
+== Automatic jar/war file Resolution
+
+The "jDeploy/jar" and "jDeploy/war" properties specify the location of the jar or war file that constitutes the application.
+
 == Examples
 
 Minimal package.json that will bundle
