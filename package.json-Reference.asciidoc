@@ -53,6 +53,42 @@ However, there are a few properties at the "root" level that will affect how jDe
 
 |war
 |Relative path to a war file, or web-app directory that contains your web app.  **You should supply either "war" or "jar", but not both.**
+|No
 |
+
+|files
+|List of copy rules for copying files into the the deployed application bundle.  By default, for executable jar deployments, it will copy the jar file and all files listed in the jar's class path (from its manifest file); and for war deployments, it will just copy what is inside the war file.  If you need additional files to be deployed (e.g. native libs or resources), then you should specify them in this list.
+|No
 |
+
+|port
+|For war deployments, this specifies the port that the Jetty wrapper should bind to.  This can be overridden at runtime using the `-Djdeploy.port` or `-Dport` command-line flags, or via the `PORT` environment variable.  If this option is omitted, and no port is specified at runtime, it will use "0" as the port, which will cause it to bind to a random open port.
+|No
+|0
+
+|antFile
+|Set the ant build file to use for the `preCopyTarget` and `postCopyTarget` options.
+|No
+|build.xml
+
+|preCopyTarget
+|You can optionally specify ANT to run a target before copying files to the `jdeploy-bundle` directory.  You can specify the ant build script that contains the target using the `antFile` property.
+|No
+|
+
+|postCopyTarget
+|Optional ANT target to be run after files have been copied to the `jdeploy-bundle` directory.  You can specify the ant build script that contains the target using the `antFile` property.
+|No
+|
+
+|preCopyScript
+|Optional script to be executed before copying files to the `jdeploy-bundle` directory.
+|No
+|
+
+|postCopyScript
+|Optional script to be executed after copying files to the `jdeploy-bundle` directory.
+|No
+|
+
 |===   
