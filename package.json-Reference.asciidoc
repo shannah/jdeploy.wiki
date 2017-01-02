@@ -147,6 +147,23 @@ The "jDeploy/files" array includes zero or more copy rules.  Each copy rule is a
 |None
 |===
 
+**Example Copy Rules***
+
+[source,json]
+----
+{
+  ...
+  "jDeploy" : {
+    "files" : [
+        {"dir" : "dist", "includes": "lib/*.dll,lib/*.so,lib/*.dylib"}
+    ]
+  }
+  ...
+}
+----
+
+This would copy all of the dll, so, and dylib files from "dist/lib" into the jdeploy-bundle directory for deployment.
+
 == Automatic jar/war file Resolution
 
 The "jDeploy/jar" and "jDeploy/war" properties specify the location of the jar or war file that constitutes the application.
