@@ -153,4 +153,32 @@ The "jDeploy/jar" and "jDeploy/war" properties specify the location of the jar o
 
 == Examples
 
-Minimal package.json that will bundle
+[source,json]
+----
+{
+  "bin": {"hellojdeploy": "jdeploy-bundle/jdeploy.js"}, // <1>
+  "preferGlobal": true, <2>
+  "version": "1.0.1", 
+  "jdeploy": {"jar": "dist/HelloJDeploy.jar"}, <3>
+  "dependencies": {"shelljs": "^0.7.5"},
+  "license": "ISC",
+  "name": "hello-jdeploy", <4>
+  "files": ["jdeploy-bundle"] <5>
+}
+----
+<1> Once installed, the binary name of our app will be "hellojdeploy".  I.e. we would start the app by typing "hellojdeploy" at the command prompt.
+<2> Indicates that NPM should prefer to install the app globally.  If people forget to include the "-g" flag when they try to install the app, they will get a warning.
+<3> The executable Jar file that we are deploying is located at "dist/HelloJDeploy.jar".
+<4> The command to install the app would be `npm install -g jdeploy-bundle`
+
+The above package.json deploys an app such that it would be installed with
+
+----
+npm install -g hello-jdeploy
+----
+
+And it would be installed as "hellojdeploy", so that it could be run on the command line:
+
+----
+hellojdeploy
+----
