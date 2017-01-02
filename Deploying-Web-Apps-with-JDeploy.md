@@ -1,1 +1,0 @@
-JDeploy can be used to bundle and deploy web applications as well as executable Jars.  If you provide it with a war file (or an exploded war file), it will create a self-contained application with an embedded Jetty server so that your app can be started up directly on the command-line.

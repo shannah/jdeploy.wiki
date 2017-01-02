@@ -1,0 +1,32 @@
+JDeploy can be used to bundle and deploy web applications as well as executable Jars.  If you provide it with a war file (or an exploded war file), it will create a self-contained application with an embedded Jetty server so that your app can be started up directly on the command-line.
+
+== Hello World Web App Example
+
+Let's begin by creating a simple web app that says "hello world".  Suppose we have built the app and we have a hello-world.war file. 
+
+Navigate to the project directory (a directory that contains the "hello-world.war" file either directly or in one of its subdirectories) and type:
+
+[source,bash]
+----
+$ jdeploy init
+----
+
+This will generate a package.json file.  Notice a couple of things about the package.json file:
+
+1. It will contain 
++
+[source,json]
+----
+"bin" : {"hello-world" : "jdeploy-bundle/jdeploy.js"}`.  
+----
++
+This indicates that the command to run the app on the command line will be "helloworld".
+2. And it will also have:
++
+[source,json]
+----
+"name" : "hello-world"
+----
++
+This indicates that the app would be installed using the command `npm install -g hello-world`.  Since this "name" must be globally unique in the NPM registry, you'll likely need to change this value to something unique like "yourdomain-hello-world".
+
