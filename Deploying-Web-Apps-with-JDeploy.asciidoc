@@ -67,4 +67,31 @@ NOTE:  This assumes that you have an account on npm, and you are currently logge
 
 If this step completed without errors, your application is now available to install on any computer that has NodeJS installed.
 
+== Configuration Settings
+
+The only configuration setting that is specific to web apps is the "port".  If you don't specify a port for the application, it will bind to any open port.
+
+There are 3 ways to specify a port:
+
+1. In the package.json file, specify the "jDeploy/port" property to the port number that the app should bind to as a default.  This may be overridden at runtime using the following command-line flags or environment variable.
+2. Using the `-Djdeploy.port` or `-Dport` command-line flags when running the app.  E.g. 
++
+[source,bash]
+----
+$ hello-world -Dport=8080
+----
++
+or
+[source,bash]
+----
+$hello-world -Djdeploy.port=8080
+----
+3. Using the `PORT` environment variable:
++
+[source,bash]
+----
+$ export PORT=8080
+$ hello-world
+----
+
 
