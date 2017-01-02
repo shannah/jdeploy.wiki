@@ -82,6 +82,7 @@ $ hello-world -Dport=8080
 ----
 +
 or
++
 [source,bash]
 ----
 $hello-world -Djdeploy.port=8080
