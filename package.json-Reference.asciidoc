@@ -60,12 +60,12 @@ The following properties should be placed inside the "jDeploy" object of the pac
 |Default
 
 |jar
-|Relative path to the executable jar file that contains your app. **You should supply either "war" or "jar", but not both.**
+|Relative path to the executable jar file that contains your app. **You should supply either "war" or "jar", but not both.** This value may be the path to a file, or a glob pattern (e.g. using `*` and `?`) that can be used to match a file.
 |No
 |
 
 |war
-|Relative path to a war file, or web-app directory that contains your web app.  **You should supply either "war" or "jar", but not both.**
+|Relative path to a war file, or web-app directory that contains your web app.  **You should supply either "war" or "jar", but not both.** This value may be the path to a file, or a glob pattern (e.g. using `*` and `?`) that can be used to match a file.
 |No
 |
 |===
@@ -166,7 +166,7 @@ This would copy all of the dll, so, and dylib files from "dist/lib" into the jde
 
 == Automatic jar/war file Resolution
 
-The "jDeploy/jar" and "jDeploy/war" properties specify the location of the jar or war file that constitutes the application.
+The "jDeploy/jar" and "jDeploy/war" properties specify the location of the jar or war file that constitutes the application.  `jdeploy init` will scan the current directory for eligible jar, war, and web app directories and set the shallowest candidate in the "jDeploy/jar" or "jDeploy/war" directive of the package.json.  If you delete this value, or you omit it from the package.json, `jdeploy install` and `jdeploy publish` will perform the same search for an appropriate candidate.
 
 == Examples
 
