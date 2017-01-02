@@ -29,4 +29,42 @@ This indicates that the command to run the app on the command line will be "hell
 ----
 +
 This indicates that the app would be installed using the command `npm install -g hello-world`.  Since this "name" must be globally unique in the NPM registry, you'll likely need to change this value to something unique like "yourdomain-hello-world".
+3. And it will mark the location of the .war file with something like:
++
+[source,json]
+----
+"jDeploy" : {
+    "war" : "dist/hello-world.war"
+}
+----
++
+This will be used when running `jdeploy install` and `jdeploy publish` to locate the war file to be bundled.
+
+Now that the project is initialized, you can install the app on your local system with:
+
+[source,bash]
+----
+$ jdeploy install
+----
+
+If this completed without error, you should be able to run the app using:
+
+[source,bash]
+----
+$ hello-world
+----
+
+This will start a Jetty process to serve the app on an open port, and it will open the user's web browser to the app so they can start interacting with it.
+
+Once you have changed the package.json settings to your liking, you can publish the app to npm with:
+
+[source,bash]
+----
+$ jdeploy publish
+----
+
+NOTE:  This assumes that you have an account on npm, and you are currently logged in.  Creating an account takes only a couple of seconds (https://docs.npmjs.com/cli/adduser[instructions here]).
+
+If this step completed without errors, your application is now available to install on any computer that has NodeJS installed.
+
 
