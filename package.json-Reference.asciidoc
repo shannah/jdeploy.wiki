@@ -59,6 +59,11 @@ The following properties should be placed inside the "jDeploy" object of the pac
 |Required
 |Default
 
+|javaVersion
+|The Major java version to use for your app's runtime.  Accepted values: 8, 9, 10, 11, 12, 13
+|No
+|11
+
 |jar
 |Relative path to the executable jar file that contains your app. **You should supply either "war" or "jar", but not both.** This value may be the path to a file, or a glob pattern (e.g. using `*` and `?`) that can be used to match a file.
 |No
@@ -177,7 +182,7 @@ The "jDeploy/jar" and "jDeploy/war" properties specify the location of the jar o
   "preferGlobal": true, <2>
   "version": "1.0.1", 
   "jdeploy": {"jar": "dist/HelloJDeploy.jar"}, <3>
-  "dependencies": {"shelljs": "^0.7.5"},
+  "dependencies": {"shelljs": "^0.8.4"},
   "license": "ISC",
   "name": "hello-jdeploy", <4>
   "files": ["jdeploy-bundle"] <5>
