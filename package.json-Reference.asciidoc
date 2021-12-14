@@ -40,7 +40,7 @@ The following standard properties are important to jDeploy.
 |
 
 |dependencies
-|Must include a dependency on the "shelljs" library.  `"dependencies": {"shelljs": "^0.7.5"}`
+|Must include a dependency on the "shelljs" library.  `"dependencies": {"shelljs": "^0.8.4"}`
 |Yes
 |
 |===
